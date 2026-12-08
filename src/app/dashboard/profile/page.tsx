@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { DashboardTitle } from "@/components/dashboard/DashboardParts";
 import { ImageUpload } from "@/components/shared/ImageUpload";
@@ -20,6 +21,7 @@ type ProfileForm = {
 };
 
 export default function ProfilePage() {
+  const router = useRouter();
   const [form, setForm] = useState<ProfileForm>({ name: "", phone: "", bio: "", image: "" });
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -61,6 +63,7 @@ export default function ProfilePage() {
     try {
       await api.patch("/api/users/me", form);
       toast.success("Profile updated.");
+      router.push("/");
     } catch (error) {
       toast.error(getErrorMessage(error, "Could not update your profile."));
     } finally {

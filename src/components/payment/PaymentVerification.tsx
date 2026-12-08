@@ -31,7 +31,7 @@ function VerificationContent() {
         await api.get("/api/users/me");
         if (active) {
           setStatus("success");
-          setMessage("Your payment is confirmed and your Pro plan is active.");
+          setMessage("Your payment is confirmed. Pro access is active for 30 days.");
         }
       } catch (error) {
         if (active) {

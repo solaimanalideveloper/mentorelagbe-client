@@ -12,6 +12,7 @@ export type User = {
   phone?: string;
   bio?: string;
   plan: Plan;
+  planExpiresAt?: string;
   createdAt: string;
 };
 

@@ -79,9 +79,13 @@ export function DashboardSidebar({
 
       <div className={`border-b border-border px-4 py-4 ${collapsed ? "px-2" : ""}`}>
         <div className={`flex items-center gap-3 ${collapsed ? "justify-center" : ""}`}>
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <Link
+            href="/dashboard/profile"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            aria-label="Open profile"
+          >
             <UserRound className="size-4" aria-hidden="true" />
-          </span>
+          </Link>
           {!collapsed && (
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-foreground">{userName}</p>

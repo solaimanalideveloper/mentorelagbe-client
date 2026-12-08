@@ -7,8 +7,9 @@ MentorLagbe is a tuition and mentorship platform for students, tutors, and admin
 - Browse approved tuitions with server-side search, filters, and pagination.
 - Apply to tuitions as a student and manage student, tutor, and admin workflows.
 - Create and manage tutor listings, including ImgBB image uploads.
-- Compare Free and Pro plans, start Stripe Checkout, and verify completed payments.
-- Save tuition listings, switch between light and dark themes, and use responsive navigation.
+- Compare Free and Pro plans, start Stripe Checkout, and verify payments for one-time 30-day Pro access.
+- Save tuition listings, switch from the default dark theme to light, and use responsive navigation.
+- Show or hide passwords on sign-in and sign-up; open profile from the account avatar and return home after saving.
 - Authenticate through the MentorLagbe server with BetterAuth sessions and API JWTs.
 
 ## Local setup

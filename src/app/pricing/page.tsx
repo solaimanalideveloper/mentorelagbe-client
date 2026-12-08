@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Crown } from "lucide-react";
@@ -9,26 +9,58 @@ import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { authClient } from "@/lib/auth-client";
 import { api } from "@/lib/api";
-import { getErrorMessage, isObject } from "@/lib/data";
+import { getErrorMessage, isObject, isUser, readItem } from "@/lib/data";
+import type { Plan, User } from "@/types";
 
 const plans = [
   { name: "Student Free", role: "student", isPro: false, price: "$0", description: "Start exploring learning opportunities.", features: ["Browse approved tuitions", "Apply to suitable listings", "Track your applications"] },
-  { name: "Student Pro", role: "student", isPro: true, price: "$10", description: "For learners who want more from their journey.", features: ["Everything in Free", "Access Pro learning features", "Keep learning organized"] },
+  { name: "Student Pro", role: "student", isPro: true, price: "$10", description: "One-time payment for 30 days of Pro access.", features: ["Everything in Free", "Access Pro learning features", "Keep learning organized"] },
   { name: "Tutor Free", role: "tutor", isPro: false, price: "$0", description: "Start teaching and meet new students.", features: ["Create up to 2 tuition posts", "Manage student applications", "Build your teaching profile"] },
-  { name: "Tutor Pro", role: "tutor", isPro: true, price: "$15", description: "For tutors ready to grow their teaching practice.", features: ["Everything in Free", "Unlimited tuition posts", "Manage applicants in one place"] },
+  { name: "Tutor Pro", role: "tutor", isPro: true, price: "$15", description: "One-time payment for 30 days of Pro access.", features: ["Everything in Free", "Unlimited tuition posts", "Manage applicants in one place"] },
 ] as const;
 
 export default function PricingPage() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const [checkoutRole, setCheckoutRole] = useState("");
+  const [loadedPlan, setLoadedPlan] = useState<{ email: string; plan: Plan } | null>(null);
+  const sessionEmail = session?.user.email;
+  const accountPlan =
+    loadedPlan && loadedPlan.email === sessionEmail ? loadedPlan.plan : null;
+
+  useEffect(() => {
+    if (isPending || !sessionEmail) return;
+    const email = sessionEmail;
+
+    let active = true;
+
+    async function refreshPlan() {
+      try {
+        const response = await api.get<unknown>("/api/users/me");
+        const user = readItem<User>(response.data, isUser);
+        if (active) setLoadedPlan({ email, plan: user.plan });
+      } catch (error) {
+        if (active) {
+          toast.error(getErrorMessage(error, "Could not check your current plan."));
+        }
+      }
+    }
+
+    void refreshPlan();
+    return () => {
+      active = false;
+    };
+  }, [isPending, sessionEmail]);
+
+  const isPlanChecking =
+    isPending || Boolean(session && accountPlan === null);
 
   async function subscribe(targetRole: "student" | "tutor") {
     if (!session) {
       router.push("/sign-in");
       return;
     }
-    if (session.user.plan === "pro") {
+    if (accountPlan === "pro") {
       toast.info("Your Pro plan is already active.");
       return;
     }
@@ -68,9 +100,9 @@ export default function PricingPage() {
           const isCurrentRole = session?.user.role === plan.role;
           const isCurrentPlan =
             isCurrentRole &&
-            (plan.isPro ? session?.user.plan === "pro" : session?.user.plan !== "pro");
+            (plan.isPro ? accountPlan === "pro" : accountPlan !== "pro");
           const isIncludedWithPro =
-            isCurrentRole && !plan.isPro && session?.user.plan === "pro";
+            isCurrentRole && !plan.isPro && accountPlan === "pro";
           return (
             <article key={plan.name} className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
               <div className="flex items-center justify-between gap-3">
@@ -80,7 +112,7 @@ export default function PricingPage() {
               <p className="mt-3 font-heading text-4xl font-bold text-foreground">
                 {plan.price}
                 <span className="ml-2 text-sm font-normal text-muted-foreground">
-                  {plan.isPro ? "one-time payment" : "free forever"}
+                  {plan.isPro ? "one-time · 30 days" : "free forever"}
                 </span>
               </p>
               <p className="mt-3 text-sm text-muted-foreground">{plan.description}</p>
@@ -92,7 +124,7 @@ export default function PricingPage() {
                 className="mt-7 w-full"
                 variant={isCurrentPlan ? "outline" : plan.isPro ? "default" : "outline"}
                 disabled={
-                  isPending ||
+                  isPlanChecking ||
                   Boolean(checkoutRole) ||
                   isCurrentPlan ||
                   isIncludedWithPro ||
@@ -107,15 +139,15 @@ export default function PricingPage() {
                     : undefined
                 }
               >
-                {isPending
-                  ? "Checking account..."
+                {isPlanChecking
+                  ? "Checking plan..."
                   : isCurrentPlan
                     ? "Current Plan"
                     : checkoutRole
                       ? "Opening checkout..."
                       : plan.isPro
                         ? "Pay once with Stripe"
-                        : session?.user.plan === "pro"
+                        : accountPlan === "pro"
                           ? "Included with Pro"
                           : session
                             ? "Free Plan"

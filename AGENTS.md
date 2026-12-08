@@ -262,7 +262,7 @@ Base: `NEXT_PUBLIC_API_URL`. Protected routes need `Authorization: Bearer <jwt>`
 | ------ | --------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------- |
 | ALL    | `/api/auth/*`                           | session                       | BetterAuth (sign-up, sign-in, sign-out, session)                                         |
 | GET    | `/api/token`                            | session cookie                | Exchange session for JWT `{ token }`                                                     |
-| GET    | `/api/users/me`                         | JWT                           | Current user (role, plan, image...)                                                      |
+| GET    | `/api/users/me`                         | JWT                           | Current user (role, plan, image, optional `planExpiresAt`)                               |
 | PATCH  | `/api/users/me`                         | JWT                           | Update name, phone, bio, image                                                           |
 | GET    | `/api/tuitions`                         | public                        | Query: `q, subject, classLevel, mode, page, limit` → `{ data, total, page, totalPages }` |
 | GET    | `/api/tuitions/featured`                | public                        | 6 latest approved+active                                                                 |
@@ -284,8 +284,8 @@ Base: `NEXT_PUBLIC_API_URL`. Protected routes need `Authorization: Bearer <jwt>`
 | POST   | `/api/bookmarks/:tuitionId`             | Student                       | Toggle bookmark (optional)                                                               |
 | GET    | `/api/bookmarks`                        | Student                       | Saved tuitions (optional)                                                                |
 | POST   | `/api/reviews/:tuitionId`               | Student (accepted only)       | Rating 1–5 + feedback (optional)                                                         |
-| POST   | `/api/payments/create-checkout-session` | JWT                           | Returns `{ url }`                                                                        |
-| GET    | `/api/payments/verify?session_id=`      | JWT                           | Verify, save payment, set plan pro (idempotent)                                          |
+| POST   | `/api/payments/create-checkout-session` | JWT                           | Returns `{ url }`; one pending checkout at a time                                      |
+| GET    | `/api/payments/verify?session_id=`      | JWT                           | Verify, save payment, grant Pro for 30 days (idempotent)                               |
 | GET    | `/api/admin/stats`                      | Admin                         | Platform stats                                                                           |
 | GET    | `/api/admin/users`                      | Admin                         | All users                                                                                |
 | PATCH  | `/api/admin/users/:id/role`             | Admin                         | Change role                                                                              |
@@ -305,7 +305,7 @@ type Plan = "free" | "pro";
 type Approval = "pending" | "approved" | "rejected";
 type AppStatus = "pending" | "accepted" | "rejected";
 
-User        { _id, name, email, image?, role, phone?, bio?, plan, createdAt }
+User        { _id, name, email, image?, role, phone?, bio?, plan, planExpiresAt?, createdAt }
 Tuition     { _id, title, subject, classLevel, mode: "Online"|"Offline", location, monthlyFee, daysPerWeek,
               bannerImage, description, tutorName, tutorEmail, approvalStatus, isActive, createdAt }
 Application { _id, tuitionId, tuitionTitle, subject, monthlyFee, tutorEmail, studentName, studentEmail,
@@ -428,6 +428,8 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 - Auth route protection is client-side (`isPending` guard). No Next middleware.
 - ImgBB upload is done directly from the client with `NEXT_PUBLIC_IMGBB_API_KEY`.
 - Stripe flow uses Checkout Session + server-side verification on `/payment/success`.
+- 2026-12-08 — Pro is a non-renewing, one-time payment for 30 days; the server expires the entitlement and blocks concurrent or repeat checkout during active access.
+- 2026-12-08 — Use a 30-day fixed Pro term (not calendar-month or auto-renewal); allow repurchase only after expiry.
 - UI library: shadcn/ui.
 - (Agent: add new decisions here with date.)
 - 2026-11-19 — Fonts: Inter for body text and Plus Jakarta Sans for headings.
@@ -466,6 +468,8 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 - 2026-12-07 — Kept the authenticated Express Stripe checkout/verification flow, removed the unused hardcoded Next.js Stripe route, corrected one-time pricing copy, and aligned local API/auth URLs — `src/app/pricing/page.tsx`, `src/app/payment/cancel/page.tsx`, `.env`, `README.md`, `AGENTS.md`.
 - 2026-12-07 — Replaced the temporary featured-data proxy with direct local/production API requests after fixing each environment's own CORS origin, and added a local image fallback for invalid listing banners — `src/components/home/HomeWorkspace.tsx`, `src/components/tuition/TuitionCard.tsx`, `src/components/shared/FallbackImage.tsx`, `.env`, `AGENTS.md`.
 - 2026-12-07 — Verified the local featured API returns six listings and the homepage renders them with working image fallbacks; clarified homepage Pro pricing as a one-time payment — `src/components/home/HomeWorkspace.tsx`, `AGENTS.md`.
+- 2026-12-08 — Redirected successful profile saves home, made account/profile icons clickable, added password visibility controls, defaulted new visitors to dark theme, and clarified the 30-day Pro term — `src/app/dashboard/profile/page.tsx`, `src/app/(auth)/sign-in/page.tsx`, `src/app/(auth)/sign-up/page.tsx`, `src/components/layout/`, `src/components/home/HomeWorkspace.tsx`, `src/app/pricing/page.tsx`.
+- 2026-12-08 — Added 30-day Pro expiry and server-side checkout reservation/idempotency so plan purchases cannot extend or duplicate active access — server `src/middlewares/verifyToken.js`, `src/routes/payment.routes.js`.
 
 ### Change Log
 

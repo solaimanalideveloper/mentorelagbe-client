@@ -101,10 +101,16 @@ export function Navbar() {
           <div className="hidden items-center gap-2 md:flex">
             {user && role ? (
               <>
-                <Avatar>
-                  <AvatarImage src={user.image || undefined} alt="" />
-                  <AvatarFallback>{user.name.slice(0, 1)}</AvatarFallback>
-                </Avatar>
+                <Link
+                  href="/dashboard/profile"
+                  aria-label="Open profile"
+                  className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  <Avatar>
+                    <AvatarImage src={user.image || undefined} alt="" />
+                    <AvatarFallback>{user.name.slice(0, 1)}</AvatarFallback>
+                  </Avatar>
+                </Link>
                 <span className="max-w-36 truncate text-sm font-medium text-foreground">{user.name}</span>
                 <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold capitalize text-primary">{role}</span>
                 <Button variant="outline" size="lg" nativeButton={false} render={<Link href={`/dashboard/${role}`} />}>Dashboard</Button>

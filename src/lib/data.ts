@@ -91,7 +91,8 @@ export function isUser(value: unknown): value is import("@/types").User {
     typeof value.name === "string" &&
     typeof value.email === "string" &&
     (value.role === "student" || value.role === "tutor" || value.role === "admin") &&
-    (value.plan === "free" || value.plan === "pro")
+    (value.plan === "free" || value.plan === "pro") &&
+    (value.planExpiresAt === undefined || typeof value.planExpiresAt === "string")
   );
 }
 

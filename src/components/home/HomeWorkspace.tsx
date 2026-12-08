@@ -307,10 +307,16 @@ function HomeWorkspaceShell({ children }: { children: ReactNode }) {
             <ThemeToggle />
             {!isPending && sidebarUser ? (
               <>
-                <Avatar className="hidden sm:flex">
-                  <AvatarImage src={user?.image || undefined} alt="" />
-                  <AvatarFallback>{sidebarUser.name.slice(0, 1)}</AvatarFallback>
-                </Avatar>
+                <Link
+                  href="/dashboard/profile"
+                  aria-label="Open profile"
+                  className="hidden rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:flex"
+                >
+                  <Avatar>
+                    <AvatarImage src={user?.image || undefined} alt="" />
+                    <AvatarFallback>{sidebarUser.name.slice(0, 1)}</AvatarFallback>
+                  </Avatar>
+                </Link>
                 <span className="hidden max-w-32 truncate text-sm font-medium text-foreground xl:inline">
                   {sidebarUser.name}
                 </span>
@@ -648,7 +654,7 @@ function HomeSections() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
             title="Plans for every learning journey"
-            subtitle="Start free, then make a one-time Pro payment when you are ready for more."
+            subtitle="Start free, then make a one-time Pro payment for one month of access."
           />
           <Button
             variant="outline"
@@ -695,7 +701,7 @@ function HomeSections() {
                   <span className="text-xs font-normal text-muted-foreground"> · free forever</span>
                   <span className="mt-1 block text-2xl">
                     {plan.pro}
-                    <span className="text-xs font-normal text-muted-foreground"> · one-time Pro</span>
+                    <span className="text-xs font-normal text-muted-foreground"> · one month</span>
                   </span>
                 </p>
               </div>
