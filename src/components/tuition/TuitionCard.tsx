@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FallbackImage } from "@/components/shared/FallbackImage";
 import { formatTaka } from "@/lib/data";
 import { BookmarkButton } from "@/components/tuition/BookmarkButton";
 import type { Tuition } from "@/types";
@@ -10,7 +10,7 @@ export function TuitionCard({ tuition }: { tuition: Tuition }) {
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
       {tuition.bannerImage ? (
-        <Image
+        <FallbackImage
           src={tuition.bannerImage}
           alt={`${tuition.title} tuition`}
           width={1280}

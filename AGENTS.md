@@ -461,6 +461,11 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 - 2026-11-26 — Kept only the three client public settings in the ignored local `.env`; local API/site URLs remain for development, while production URLs belong in Vercel environment settings.
 - 2026-11-26 — Added the supplied live client and server deployment URLs to the README.
 - 2026-11-26 — Restarted the Next.js dev server after the tutor dashboard instant-navigation fix; the `/dashboard/tutor` route now returns HTTP 200 and the production build passes.
+- 2026-12-07 — Local frontend uses localhost as its site origin and documents both local and live origins required by the API server — `.env`, `README.md`, `AGENTS.md`.
+- 2026-12-07 — Proxied homepage featured-tuition reads through a same-origin route after confirming API records existed but localhost was excluded by backend CORS — `src/app/api/featured-tuitions/route.ts`, `src/components/home/HomeWorkspace.tsx`, `AGENTS.md`.
+- 2026-12-07 — Kept the authenticated Express Stripe checkout/verification flow, removed the unused hardcoded Next.js Stripe route, corrected one-time pricing copy, and aligned local API/auth URLs — `src/app/pricing/page.tsx`, `src/app/payment/cancel/page.tsx`, `.env`, `README.md`, `AGENTS.md`.
+- 2026-12-07 — Replaced the temporary featured-data proxy with direct local/production API requests after fixing each environment's own CORS origin, and added a local image fallback for invalid listing banners — `src/components/home/HomeWorkspace.tsx`, `src/components/tuition/TuitionCard.tsx`, `src/components/shared/FallbackImage.tsx`, `.env`, `AGENTS.md`.
+- 2026-12-07 — Verified the local featured API returns six listings and the homepage renders them with working image fallbacks; clarified homepage Pro pricing as a one-time payment — `src/components/home/HomeWorkspace.tsx`, `AGENTS.md`.
 
 ### Change Log
 
@@ -490,12 +495,17 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 - 2026-11-26 — Matched the client tutor dashboard and API contract to the server's `{ totalTuitions, activeApproved, totalApplicants, plan }` response; lint and build pass — `src/types/index.ts`, `src/app/dashboard/tutor/TutorDashboardClient.tsx`, `AGENTS.md`.
 - 2026-11-26 — Removed server-only database/auth settings from the client `.env`, preserving its public client settings; documented local-versus-production environment ownership — `.env`, `AGENTS.md`.
 - 2026-11-26 — Documented the live client and Express server URLs and the production client API URL setting — `README.md`, `AGENTS.md`.
+- 2026-12-07 — Set the ignored local site origin to localhost and documented required CORS/auth origins for local and deployed clients — `.env`, `README.md`, `AGENTS.md`.
+- 2026-12-07 — Fixed homepage featured listings on localhost by proxying the public API request server-side to avoid browser CORS blocking — `src/app/api/featured-tuitions/route.ts`, `src/components/home/HomeWorkspace.tsx`, `AGENTS.md`.
+- 2026-12-07 — Removed the duplicate direct Stripe checkout path in favor of the existing Express API's role-based, verified one-time checkout; fixed local CORS/auth by using the local development API configuration and clarified prices as one-time — `src/app/api/checkout_sessions/route.ts`, `src/app/checkout/success/page.jsx`, `src/lib/stripe.ts`, `src/app/payment/cancel/page.tsx`, `src/app/pricing/page.tsx`, `.env`, `README.md`, `AGENTS.md`.
+- 2026-12-07 — Removed the redundant featured API proxy now that local requests use the local Express API, and show a local illustration when a listing banner URL fails — `src/app/api/featured-tuitions/route.ts`, `src/components/home/HomeWorkspace.tsx`, `src/components/tuition/TuitionCard.tsx`, `src/components/shared/FallbackImage.tsx`, `AGENTS.md`.
 
 ### Open Questions / Blockers
 
 - (Agent: list anything needing the developer's input.)
+- 2026-12-07 — Local auth/payment now use the local Express API, whose data matches production; restart both local servers after the ignored `.env` updates. Production Stripe credentials must remain configured on the server Vercel project.
 - A unique local student account was created during sign-up verification; session and API JWT work. The server implements `/api/student/stats` with `{ total, accepted, pending, plan }`, now reflected in the client. Rotate credentials previously shared in chat.
-- The configured local API at `http://localhost:8000` was unavailable during this turn, so live auth, saved-tuition API behavior, and protected dashboard reloads still need backend-backed verification.
+- Local featured tuition data and image fallbacks are verified in the browser. A real Stripe checkout was not initiated; confirm the server Vercel project has its Stripe test/live secret configured before accepting payments.
 - Client/server tutor stats contract now matches: `{ totalTuitions, activeApproved, totalApplicants, plan }`.
 - Rotate the database, BetterAuth/JWT, and Stripe credentials that were pasted into the conversation; keep replacement values only in the server's private environment.
 - Verify production `NEXT_PUBLIC_API_URL` points to the deployed Express server; server runtime credentials belong only in the server Vercel project.

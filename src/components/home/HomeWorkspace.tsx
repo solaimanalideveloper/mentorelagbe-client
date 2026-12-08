@@ -25,6 +25,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { BookmarkButton } from "@/components/tuition/BookmarkButton";
 import { BookmarkProvider } from "@/components/tuition/BookmarkProvider";
+import { FallbackImage } from "@/components/shared/FallbackImage";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { isTuition } from "@/lib/data";
@@ -527,7 +528,7 @@ function FeaturedTuitions() {
               className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm"
             >
               <div className="relative aspect-video w-full bg-secondary">
-                <Image
+                <FallbackImage
                   src={tuition.bannerImage || "/images/learning-session.svg"}
                   alt={tuition.title}
                   fill
@@ -647,7 +648,7 @@ function HomeSections() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
             title="Plans for every learning journey"
-            subtitle="Start free, then upgrade when you are ready for more."
+            subtitle="Start free, then make a one-time Pro payment when you are ready for more."
           />
           <Button
             variant="outline"
@@ -691,10 +692,10 @@ function HomeSections() {
                 </div>
                 <p className="text-right font-heading text-lg font-bold text-foreground">
                   {plan.free}
-                  <span className="text-xs font-normal text-muted-foreground"> / month Free</span>
+                  <span className="text-xs font-normal text-muted-foreground"> · free forever</span>
                   <span className="mt-1 block text-2xl">
                     {plan.pro}
-                    <span className="text-xs font-normal text-muted-foreground"> / month Pro</span>
+                    <span className="text-xs font-normal text-muted-foreground"> · one-time Pro</span>
                   </span>
                 </p>
               </div>

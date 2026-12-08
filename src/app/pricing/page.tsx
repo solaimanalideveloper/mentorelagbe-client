@@ -77,7 +77,12 @@ export default function PricingPage() {
                 <p className="text-sm font-semibold text-primary">{plan.name}</p>
                 <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium capitalize text-muted-foreground">{plan.role}</span>
               </div>
-              <p className="mt-3 font-heading text-4xl font-bold text-foreground">{plan.price}<span className="text-sm font-normal text-muted-foreground"> / month</span></p>
+              <p className="mt-3 font-heading text-4xl font-bold text-foreground">
+                {plan.price}
+                <span className="ml-2 text-sm font-normal text-muted-foreground">
+                  {plan.isPro ? "one-time payment" : "free forever"}
+                </span>
+              </p>
               <p className="mt-3 text-sm text-muted-foreground">{plan.description}</p>
               <ul className="mt-6 flex-1 space-y-3">
                 {plan.features.map((feature) => <li key={feature} className="flex gap-2 text-sm text-muted-foreground"><Check className="size-4 shrink-0 text-emerald-600" aria-hidden="true" />{feature}</li>)}
@@ -109,7 +114,7 @@ export default function PricingPage() {
                     : checkoutRole
                       ? "Opening checkout..."
                       : plan.isPro
-                        ? "Subscribe with Stripe"
+                        ? "Pay once with Stripe"
                         : session?.user.plan === "pro"
                           ? "Included with Pro"
                           : session

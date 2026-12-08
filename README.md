@@ -17,7 +17,7 @@ MentorLagbe is a tuition and mentorship platform for students, tutors, and admin
 2. Create an ignored `.env` file in the project root and set the required variables listed below.
 3. Run `npm run dev`, then open [http://localhost:3000](http://localhost:3000).
 
-Authentication and protected dashboard pages use the BetterAuth session and JWT endpoints hosted by the MentorLagbe server. Set `NEXT_PUBLIC_API_URL` to that server's base URL; the server must allow credentialed requests from `NEXT_PUBLIC_SITE_URL` and trust that site as an auth origin before sign-in or sign-up can work. The server must also implement the API contract documented in [AGENTS.md](./AGENTS.md).
+Authentication and protected dashboard pages use the BetterAuth session and JWT endpoints hosted by the MentorLagbe server. For local development, set `NEXT_PUBLIC_API_URL=http://localhost:8000` and `NEXT_PUBLIC_SITE_URL=http://localhost:3000` in the client `.env`. In the server `.env`, use `NODE_ENV=development`, `CLIENT_URL=http://localhost:3000`, and `BETTER_AUTH_URL=http://localhost:8000`; keep database and Stripe secrets only in that server environment. For production, the client uses the deployed API and the server allows `https://mentorelagbe-client.vercel.app`. The server must implement the API contract documented in [AGENTS.md](./AGENTS.md).
 
 ## Live deployment
 
@@ -25,8 +25,7 @@ Client: [https://mentorelagbe-client.vercel.app](https://mentorelagbe-client.ver
 
 Server: [https://mentorlagbe-server-55k4.vercel.app](https://mentorlagbe-server-55k4.vercel.app)
 
-Set `NEXT_PUBLIC_SITE_URL=https://mentorelagbe-client.vercel.app` in the Vercel Production environment, and add this origin to the Express server's credentialed CORS and BetterAuth `trustedOrigins`. Keep `NEXT_PUBLIC_SITE_URL=http://localhost:3000` in the local `.env` for local development.
-Set the client Vercel Production `NEXT_PUBLIC_API_URL` to the server URL above.
+Set `NEXT_PUBLIC_SITE_URL=https://mentorelagbe-client.vercel.app` and `NEXT_PUBLIC_API_URL` to the deployed server URL in the Vercel Production environment. Add the client origin to the Express server's credentialed CORS and BetterAuth `trustedOrigins`. After changing local environment values, restart both dev servers.
 
 ## Environment variables
 
@@ -36,7 +35,7 @@ Set the client Vercel Production `NEXT_PUBLIC_API_URL` to the server URL above.
 | `NEXT_PUBLIC_IMGBB_API_KEY` | ImgBB image upload key |
 | `NEXT_PUBLIC_SITE_URL` | Client site URL |
 
-Keep server-only authentication and database settings in the Express server repository, never in this client. The client `.env` should contain only the public settings listed above.
+Keep Stripe secret keys, authentication secrets, and database settings in the Express server repository, never in this client. The client `.env` should contain only the public settings listed above.
 
 ## npm packages
 
