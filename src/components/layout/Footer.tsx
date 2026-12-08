@@ -35,9 +35,9 @@ export function Footer() {
             Helping students and tutors find the right learning partnership.
           </p>
           <div className="mt-5 flex items-center gap-2">
-            <a href="https://x.com" aria-label="X" className="rounded-lg border border-border p-2 text-muted-foreground transition-colors hover:text-primary"><FaXTwitter className="size-4" /></a>
-            <a href="https://www.linkedin.com" aria-label="LinkedIn" className="rounded-lg border border-border p-2 text-muted-foreground transition-colors hover:text-primary"><FaLinkedin className="size-4" /></a>
-            <a href="https://www.instagram.com" aria-label="Instagram" className="rounded-lg border border-border p-2 text-muted-foreground transition-colors hover:text-primary"><FaInstagram className="size-4" /></a>
+            <a href="https://x.com/12_solaiman_ali" aria-label="X" className="rounded-lg border border-border p-2 text-muted-foreground transition-colors hover:text-primary"><FaXTwitter className="size-4" /></a>
+            <a href="https://www.linkedin.com/in/md-solaiman-ali" aria-label="LinkedIn" className="rounded-lg border border-border p-2 text-muted-foreground transition-colors hover:text-primary"><FaLinkedin className="size-4" /></a>
+            <a href="https://www.instagram.com/shsolaimanali" aria-label="Instagram" className="rounded-lg border border-border p-2 text-muted-foreground transition-colors hover:text-primary"><FaInstagram className="size-4" /></a>
           </div>
         </div>
 

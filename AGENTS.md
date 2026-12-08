@@ -431,6 +431,7 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 - 2026-12-08 — Made the homepage hero image fill its frame edge-to-edge without gaps.
 - 2026-12-08 — Added a reduced-motion-aware hover zoom to the homepage hero image.
 - 2026-12-08 — Set the provided MentorLagbe artwork as the shared brand mark and browser favicon.
+- 2026-12-08 — Linked the footer social icons to the user's LinkedIn, Instagram, and X profiles.
 - 2026-12-08 — Used `images-1.jpeg` as the shared tuition-card image fallback; cards remain API-driven.
 - 2026-12-08 — Added the shared fallback image to tuition detail pages and a reduced-motion-aware hover effect to tuition cards.
 - 2026-12-08 — Routed successful sign-ups through the session-based dashboard role resolver; Admin remains unavailable for public sign-up.
@@ -485,6 +486,7 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 ### Change Log
 
 - (Agent: add one line per completed task: `YYYY-MM-DD — what changed — files`.)
+- 2026-12-08 — Updated the footer's LinkedIn, Instagram, and X links to the user's profile URLs — `src/components/layout/Footer.tsx`.
 - 2026-12-08 — Used the provided MentorLagbe logo across public, auth, and dashboard branding and as the favicon — `public/images/MentorLagbe_logo.png`, `src/app/favicon.ico`, `src/components/layout/Navbar.tsx`, `src/components/layout/Footer.tsx`, `src/components/layout/DashboardSidebar.tsx`, `src/components/home/HomeWorkspace.tsx`, `src/app/(auth)/sign-in/page.tsx`, `src/app/(auth)/sign-up/page.tsx`.
 - 2026-12-08 — Applied project-wide card hover lift, shadow, and border-color feedback with reduced-motion support — `src/app/globals.css`.
 - 2026-12-08 — Added a consistent reduced-motion-aware hover lift and shadow to homepage subject, How It Works, and pricing cards — `src/components/home/HomeWorkspace.tsx`.
