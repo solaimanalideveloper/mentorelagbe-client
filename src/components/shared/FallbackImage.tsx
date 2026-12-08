@@ -3,7 +3,7 @@
 import Image, { type ImageProps } from "next/image";
 import { useState } from "react";
 
-const fallbackImage = "/images/learning-session.svg";
+const fallbackImage = "/images/images-1.jpeg";
 
 type FallbackImageProps = Omit<ImageProps, "onError" | "src"> & {
   src?: string | null;

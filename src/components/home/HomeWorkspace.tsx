@@ -535,7 +535,7 @@ function FeaturedTuitions() {
             >
               <div className="relative aspect-video w-full bg-secondary">
                 <FallbackImage
-                  src={tuition.bannerImage || "/images/learning-session.svg"}
+                  src={tuition.bannerImage || "/images/images-1.jpeg"}
                   alt={tuition.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
