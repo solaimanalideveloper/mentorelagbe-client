@@ -444,7 +444,7 @@ function HeroSection() {
       </div>
       <div className="relative min-h-64 bg-secondary/60 p-4 sm:min-h-80 sm:p-8 lg:min-h-[430px]">
         <Image
-          src="/images/learning-session.svg"
+          src="/images/images-2.avif"
           alt="Tutor and student learning together online"
           fill
           sizes="(max-width: 1024px) 100vw, 45vw"

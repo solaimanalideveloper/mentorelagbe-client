@@ -425,6 +425,7 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 
 ### Decisions
 
+- 2026-12-08 — Replaced the homepage hero illustration with the user-provided `images-2.avif`.
 - Auth route protection is client-side (`isPending` guard). No Next middleware.
 - ImgBB upload is done directly from the client with `NEXT_PUBLIC_IMGBB_API_KEY`.
 - Stripe flow uses Checkout Session + server-side verification on `/payment/success`.
@@ -474,6 +475,7 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 ### Change Log
 
 - (Agent: add one line per completed task: `YYYY-MM-DD — what changed — files`.)
+- 2026-12-08 — Replaced the homepage hero illustration with `images-2.avif` — `src/components/home/HomeWorkspace.tsx`.
 - 2026-11-19 — Replaced Geist fonts with Inter and Plus Jakarta Sans; added proper body and heading font mappings — `src/app/layout.tsx`, `src/app/globals.css`.
 - 2026-11-19 — Added the responsive guest navbar and application theme tokens; integrated the navbar in the root layout — `src/components/layout/Navbar.tsx`, `src/app/layout.tsx`, `src/app/globals.css`.
 - 2026-11-19 — Added responsive role-aware dashboard sidebar and workspace header inspired by the provided screenshot — `src/components/layout/DashboardSidebar.tsx`, `src/app/dashboard/layout.tsx`, `src/components/layout/Navbar.tsx`.
