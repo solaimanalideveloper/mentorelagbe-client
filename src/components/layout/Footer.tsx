@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GraduationCap, Mail, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { FaInstagram, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 
 const links = [
@@ -21,9 +22,13 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="md:col-span-2 lg:col-span-1">
           <Link href="/" className="flex items-center gap-2 font-heading text-xl font-bold text-foreground">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <GraduationCap className="size-5" aria-hidden="true" />
-            </span>
+            <Image
+              src="/images/MentorLagbe_logo.png"
+              alt=""
+              width={36}
+              height={36}
+              className="size-9 shrink-0 rounded-lg object-cover"
+            />
             MentorLagbe
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">

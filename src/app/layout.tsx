@@ -20,7 +20,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "MentorLagbe | Find your ideal tutor",
+  title: "MentorLagbe",
   description: "Find a tutor, join a class, or share your expertise with MentorLagbe.",
 };
 

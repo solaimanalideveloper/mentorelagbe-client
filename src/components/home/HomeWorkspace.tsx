@@ -136,9 +136,13 @@ function HomeSidebar({
         className="flex h-16 shrink-0 items-center gap-2 border-b border-border px-4 font-heading text-xl font-bold text-foreground"
         aria-label="MentorLagbe home"
       >
-        <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <GraduationCap className="size-5" aria-hidden="true" />
-        </span>
+        <Image
+          src="/images/MentorLagbe_logo.png"
+          alt=""
+          width={36}
+          height={36}
+          className="size-9 shrink-0 rounded-lg object-cover"
+        />
         <span>MentorLagbe</span>
       </Link>
 
@@ -618,7 +622,7 @@ function HomeSections() {
               >
                 <Link
                   href={`/tuitions?subject=${encodeURIComponent(subject.name)}`}
-                  className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/40 hover:bg-primary/5"
+                  className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/40 hover:bg-primary/5 motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg"
                 >
                   <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${subject.tone}`}>
                     {subject.mark}
@@ -649,7 +653,7 @@ function HomeSections() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.3, delay: index * 0.05 }}
-              className="rounded-xl border border-border bg-card p-5"
+              className="rounded-xl border border-border bg-card p-5 motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg"
             >
               <div className="flex items-center justify-between">
                 <span className="font-heading text-sm font-bold text-primary">{number}</span>
@@ -701,7 +705,7 @@ function HomeSections() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.3, delay: index * 0.05 }}
-              className="rounded-xl border border-border bg-card p-5 sm:p-6"
+              className="rounded-xl border border-border bg-card p-5 sm:p-6 motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>

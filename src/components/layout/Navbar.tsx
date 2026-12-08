@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GraduationCap, Menu } from "lucide-react";
+import Image from "next/image";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 import { clearApiToken } from "@/lib/api";
@@ -68,9 +69,13 @@ export function Navbar() {
           className="flex items-center gap-2 font-heading text-xl font-bold text-foreground"
           aria-label="MentorLagbe home"
         >
-          <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <GraduationCap className="size-5" aria-hidden="true" />
-          </span>
+          <Image
+            src="/images/MentorLagbe_logo.png"
+            alt=""
+            width={36}
+            height={36}
+            className="size-9 shrink-0 rounded-lg object-cover"
+          />
           <span>MentorLagbe</span>
         </Link>
 

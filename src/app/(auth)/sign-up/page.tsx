@@ -2,8 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, GraduationCap } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -70,9 +71,13 @@ export default function SignUpPage() {
           href="/"
           className="mb-6 flex items-center justify-center gap-2 font-heading text-xl font-bold text-foreground"
         >
-          <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <GraduationCap className="size-5" aria-hidden="true" />
-          </span>
+          <Image
+            src="/images/MentorLagbe_logo.png"
+            alt=""
+            width={36}
+            height={36}
+            className="size-9 shrink-0 rounded-lg object-cover"
+          />
           MentorLagbe
         </Link>
         <h1 className="font-heading text-2xl font-bold text-foreground">Create your account</h1>

@@ -80,3 +80,31 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter), Arial, sans-serif;
 }
+
+:where(
+  [data-slot="card"],
+  [class~="bg-card"][class~="border"]:not([class~="border-dashed"]):not([class~="animate-pulse"])
+):hover {
+  border-color: var(--primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(
+    [data-slot="card"],
+    [class~="bg-card"][class~="border"]:not([class~="border-dashed"]):not([class~="animate-pulse"])
+  ) {
+    transition:
+      transform 300ms ease,
+      box-shadow 300ms ease,
+      border-color 300ms ease,
+      background-color 300ms ease;
+  }
+
+  :where(
+    [data-slot="card"],
+    [class~="bg-card"][class~="border"]:not([class~="border-dashed"]):not([class~="animate-pulse"])
+  ):hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 0.75rem 1.5rem rgb(15 23 42 / 14%);
+  }
+}

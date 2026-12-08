@@ -425,9 +425,12 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 
 ### Decisions
 
+- 2026-12-08 — Applied hover lift, shadow, and primary-border feedback globally to card surfaces; excluded dashed empty states and loading skeletons and respected reduced-motion preferences.
+- 2026-12-08 — Applied the same reduced-motion-aware lift and shadow hover feedback to all homepage subject, How It Works, and pricing cards; tuition cards already had this effect.
 - 2026-12-08 — Replaced the homepage hero illustration with the user-provided `images-2.avif`.
 - 2026-12-08 — Made the homepage hero image fill its frame edge-to-edge without gaps.
 - 2026-12-08 — Added a reduced-motion-aware hover zoom to the homepage hero image.
+- 2026-12-08 — Set the provided MentorLagbe artwork as the shared brand mark and browser favicon.
 - 2026-12-08 — Used `images-1.jpeg` as the shared tuition-card image fallback; cards remain API-driven.
 - 2026-12-08 — Added the shared fallback image to tuition detail pages and a reduced-motion-aware hover effect to tuition cards.
 - 2026-12-08 — Routed successful sign-ups through the session-based dashboard role resolver; Admin remains unavailable for public sign-up.
@@ -482,6 +485,9 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 ### Change Log
 
 - (Agent: add one line per completed task: `YYYY-MM-DD — what changed — files`.)
+- 2026-12-08 — Used the provided MentorLagbe logo across public, auth, and dashboard branding and as the favicon — `public/images/MentorLagbe_logo.png`, `src/app/favicon.ico`, `src/components/layout/Navbar.tsx`, `src/components/layout/Footer.tsx`, `src/components/layout/DashboardSidebar.tsx`, `src/components/home/HomeWorkspace.tsx`, `src/app/(auth)/sign-in/page.tsx`, `src/app/(auth)/sign-up/page.tsx`.
+- 2026-12-08 — Applied project-wide card hover lift, shadow, and border-color feedback with reduced-motion support — `src/app/globals.css`.
+- 2026-12-08 — Added a consistent reduced-motion-aware hover lift and shadow to homepage subject, How It Works, and pricing cards — `src/components/home/HomeWorkspace.tsx`.
 - 2026-12-08 — Documented where the client API JWT is issued and stored, how to find it in DevTools, and how it differs from the BetterAuth session cookie — `README.md`.
 - 2026-12-08 — Traced JWT issuance and client storage: `/api/token` returns a one-hour JWT for an active session, and the client caches/attaches it; no JWT-count metric or UI exists. Previously verified production demo sign-ins loaded protected dashboards. No product code changed — `src/lib/api.ts`, server `src/routes/token.routes.js`, `AGENTS.md`.
 - 2026-12-08 — Ran a live public Alpha smoke check: core pages, tuition filtering/details, guest auth validation/guard, and 375/768/1280px overflow checks; broken remote banner URLs returned 404 but local fallbacks rendered. Authenticated workflows, Stripe, and Beta remain unverified — `AGENTS.md`.

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   BookOpen,
@@ -71,9 +72,13 @@ export function DashboardSidebar({
         }`}
         aria-label="MentorLagbe home"
       >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <GraduationCap className="size-5" aria-hidden="true" />
-        </span>
+        <Image
+          src="/images/MentorLagbe_logo.png"
+          alt=""
+          width={36}
+          height={36}
+          className="size-9 shrink-0 rounded-lg object-cover"
+        />
         {!collapsed && <span>MentorLagbe</span>}
       </Link>
 
