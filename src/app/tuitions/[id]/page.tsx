@@ -4,11 +4,11 @@ import { notFound } from "next/navigation";
 import { ApplyForm } from "@/components/tuition/ApplyForm";
 import { BookmarkButton } from "@/components/tuition/BookmarkButton";
 import { BookmarkProvider } from "@/components/tuition/BookmarkProvider";
+import { FallbackImage } from "@/components/shared/FallbackImage";
 import axios from "axios";
 import { publicApi } from "@/lib/api";
 import { formatTaka, isObject, isTuition } from "@/lib/data";
 import type { Tuition } from "@/types";
-import Image from "next/image";
 
 async function getTuition(id: string): Promise<{ tuition: Tuition | null; error: string }> {
   if (!process.env.NEXT_PUBLIC_API_URL) return { tuition: null, error: "NEXT_PUBLIC_API_URL is not configured." };
@@ -59,18 +59,15 @@ async function TuitionDetailsContent({
   return (
     <main className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_360px] lg:px-8">
       <article className="min-w-0">
-        {tuition.bannerImage ? (
-          <Image
+        <div className="relative aspect-video overflow-hidden rounded-2xl bg-secondary">
+          <FallbackImage
             src={tuition.bannerImage}
             alt={`${tuition.title} tuition banner`}
-            width={1280}
-            height={720}
+            fill
             sizes="(max-width: 1024px) 100vw, 66vw"
-            className="aspect-video w-full rounded-2xl object-cover"
+            className="object-cover"
           />
-        ) : (
-          <div className="flex aspect-video items-center justify-center rounded-2xl bg-primary/10 font-heading text-3xl font-bold text-primary">{tuition.subject}</div>
-        )}
+        </div>
         <div className="mt-7 flex flex-wrap gap-2">
           <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">{tuition.subject}</span>
           <span className="rounded-full bg-muted px-3 py-1 text-sm text-muted-foreground">{tuition.classLevel}</span>

@@ -8,21 +8,15 @@ import type { Tuition } from "@/types";
 
 export function TuitionCard({ tuition }: { tuition: Tuition }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-      {tuition.bannerImage ? (
-        <FallbackImage
-          src={tuition.bannerImage}
-          alt={`${tuition.title} tuition`}
-          width={1280}
-          height={720}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="aspect-video w-full object-cover"
-        />
-      ) : (
-        <div className="flex aspect-video items-center justify-center bg-primary/10 font-heading text-lg font-semibold text-primary">
-          {tuition.subject}
-        </div>
-      )}
+    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg">
+      <FallbackImage
+        src={tuition.bannerImage}
+        alt={`${tuition.title} tuition`}
+        width={1280}
+        height={720}
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        className="aspect-video w-full object-cover"
+      />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex flex-wrap gap-2 text-xs font-medium">
           <span className="rounded-full bg-primary/10 px-2.5 py-1 text-primary">

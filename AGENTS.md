@@ -429,6 +429,7 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 - 2026-12-08 — Made the homepage hero image fill its frame edge-to-edge without gaps.
 - 2026-12-08 — Added a reduced-motion-aware hover zoom to the homepage hero image.
 - 2026-12-08 — Used `images-1.jpeg` as the shared tuition-card image fallback; cards remain API-driven.
+- 2026-12-08 — Added the shared fallback image to tuition detail pages and a reduced-motion-aware hover effect to tuition cards.
 - Auth route protection is client-side (`isPending` guard). No Next middleware.
 - ImgBB upload is done directly from the client with `NEXT_PUBLIC_IMGBB_API_KEY`.
 - Stripe flow uses Checkout Session + server-side verification on `/payment/success`.
@@ -481,7 +482,8 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 - 2026-12-08 — Replaced the homepage hero illustration with `images-2.avif` — `src/components/home/HomeWorkspace.tsx`.
 - 2026-12-08 — Removed the hero image frame padding and filled the frame edge-to-edge — `src/components/home/HomeWorkspace.tsx`.
 - 2026-12-08 — Added a reduced-motion-aware hover zoom to the hero image — `src/components/home/HomeWorkspace.tsx`.
-- 2026-12-08 — Set `images-1.jpeg` as the homepage and shared tuition-card image fallback without adding manual listings — `src/components/home/HomeWorkspace.tsx`, `src/components/shared/FallbackImage.tsx`.
+- 2026-12-08 — Set `images-1.jpeg` as the homepage and shared tuition-card image fallback without adding manual listings — `src/components/home/HomeWorkspace.tsx`, `src/components/shared/FallbackImage.tsx`, `src/components/tuition/TuitionCard.tsx`.
+- 2026-12-08 — Added the shared image fallback to tuition details and hover feedback to homepage and browse tuition cards — `src/app/tuitions/[id]/page.tsx`, `src/components/home/HomeWorkspace.tsx`, `src/components/tuition/TuitionCard.tsx`.
 - 2026-11-19 — Replaced Geist fonts with Inter and Plus Jakarta Sans; added proper body and heading font mappings — `src/app/layout.tsx`, `src/app/globals.css`.
 - 2026-11-19 — Added the responsive guest navbar and application theme tokens; integrated the navbar in the root layout — `src/components/layout/Navbar.tsx`, `src/app/layout.tsx`, `src/app/globals.css`.
 - 2026-11-19 — Added responsive role-aware dashboard sidebar and workspace header inspired by the provided screenshot — `src/components/layout/DashboardSidebar.tsx`, `src/app/dashboard/layout.tsx`, `src/components/layout/Navbar.tsx`.

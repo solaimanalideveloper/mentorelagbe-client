@@ -531,7 +531,7 @@ function FeaturedTuitions() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
-              className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm"
+              className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg"
             >
               <div className="relative aspect-video w-full bg-secondary">
                 <FallbackImage
