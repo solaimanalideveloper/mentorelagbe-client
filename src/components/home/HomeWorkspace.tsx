@@ -442,14 +442,14 @@ function HeroSection() {
           </span>
         </div>
       </div>
-      <div className="relative min-h-64 bg-secondary/60 p-4 sm:min-h-80 sm:p-8 lg:min-h-[430px]">
+      <div className="relative min-h-64 overflow-hidden bg-secondary/60 sm:min-h-80 lg:min-h-[430px]">
         <Image
           src="/images/images-2.avif"
           alt="Tutor and student learning together online"
           fill
           sizes="(max-width: 1024px) 100vw, 45vw"
           loading="eager"
-          className="object-contain p-2 sm:p-5"
+          className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:hover:scale-105"
         />
         <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-xl border border-border bg-card/95 px-3 py-2 shadow-sm sm:bottom-8 sm:left-8">
           <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
