@@ -52,7 +52,7 @@ export default function SignUpPage() {
       clearApiToken();
       await getApiToken(true);
       toast.success("Account created successfully.");
-      router.replace(`/dashboard/${role}`);
+      router.replace("/dashboard");
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "The sign-up request could not be completed.";
