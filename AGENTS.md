@@ -431,6 +431,8 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 - 2026-12-08 — Used `images-1.jpeg` as the shared tuition-card image fallback; cards remain API-driven.
 - 2026-12-08 — Added the shared fallback image to tuition detail pages and a reduced-motion-aware hover effect to tuition cards.
 - 2026-12-08 — Routed successful sign-ups through the session-based dashboard role resolver; Admin remains unavailable for public sign-up.
+- 2026-12-08 — Fixed the homepage desktop sidebar showing guest account actions to signed-in users.
+- 2026-12-08 — Rejected malformed seeded Unsplash image URLs before requests and updated the server seed list to use verified image URLs — `src/components/shared/FallbackImage.tsx`, server `src/seed/seed.js`.
 - Auth route protection is client-side (`isPending` guard). No Next middleware.
 - ImgBB upload is done directly from the client with `NEXT_PUBLIC_IMGBB_API_KEY`.
 - Stripe flow uses Checkout Session + server-side verification on `/payment/success`.
@@ -480,12 +482,18 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 ### Change Log
 
 - (Agent: add one line per completed task: `YYYY-MM-DD — what changed — files`.)
+- 2026-12-08 — Documented where the client API JWT is issued and stored, how to find it in DevTools, and how it differs from the BetterAuth session cookie — `README.md`.
+- 2026-12-08 — Traced JWT issuance and client storage: `/api/token` returns a one-hour JWT for an active session, and the client caches/attaches it; no JWT-count metric or UI exists. Previously verified production demo sign-ins loaded protected dashboards. No product code changed — `src/lib/api.ts`, server `src/routes/token.routes.js`, `AGENTS.md`.
+- 2026-12-08 — Ran a live public Alpha smoke check: core pages, tuition filtering/details, guest auth validation/guard, and 375/768/1280px overflow checks; broken remote banner URLs returned 404 but local fallbacks rendered. Authenticated workflows, Stripe, and Beta remain unverified — `AGENTS.md`.
+- 2026-12-08 — Tested production demo student, tutor, and admin sign-in and role routing; verified student/admin dashboard reloads, tutor applicant rejection syncing to the student's application list, and admin read-only pages. The Alpha test application remains rejected; account creation, Stripe checkout, and Beta feedback remain unverified — `AGENTS.md`.
+- 2026-12-08 — Prevented broken synthetic Unsplash seed URLs from generating image requests, corrected the seed sources, and updated the 12 seeded remote records — `src/components/shared/FallbackImage.tsx`, server `src/seed/seed.js`, `AGENTS.md`.
 - 2026-12-08 — Replaced the homepage hero illustration with `images-2.avif` — `src/components/home/HomeWorkspace.tsx`.
 - 2026-12-08 — Removed the hero image frame padding and filled the frame edge-to-edge — `src/components/home/HomeWorkspace.tsx`.
 - 2026-12-08 — Added a reduced-motion-aware hover zoom to the hero image — `src/components/home/HomeWorkspace.tsx`.
 - 2026-12-08 — Set `images-1.jpeg` as the homepage and shared tuition-card image fallback without adding manual listings — `src/components/home/HomeWorkspace.tsx`, `src/components/shared/FallbackImage.tsx`, `src/components/tuition/TuitionCard.tsx`.
 - 2026-12-08 — Added the shared image fallback to tuition details and hover feedback to homepage and browse tuition cards — `src/app/tuitions/[id]/page.tsx`, `src/components/home/HomeWorkspace.tsx`, `src/components/tuition/TuitionCard.tsx`.
 - 2026-12-08 — Routed successful account creation through `/dashboard` so the authenticated role selects its dashboard — `src/app/(auth)/sign-up/page.tsx`.
+- 2026-12-08 — Passed session state into the homepage desktop sidebar and hid guest account actions while the session loads — `src/components/home/HomeWorkspace.tsx`.
 - 2026-11-19 — Replaced Geist fonts with Inter and Plus Jakarta Sans; added proper body and heading font mappings — `src/app/layout.tsx`, `src/app/globals.css`.
 - 2026-11-19 — Added the responsive guest navbar and application theme tokens; integrated the navbar in the root layout — `src/components/layout/Navbar.tsx`, `src/app/layout.tsx`, `src/app/globals.css`.
 - 2026-11-19 — Added responsive role-aware dashboard sidebar and workspace header inspired by the provided screenshot — `src/components/layout/DashboardSidebar.tsx`, `src/app/dashboard/layout.tsx`, `src/components/layout/Navbar.tsx`.
@@ -525,4 +533,6 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 - Client/server tutor stats contract now matches: `{ totalTuitions, activeApproved, totalApplicants, plan }`.
 - Rotate the database, BetterAuth/JWT, and Stripe credentials that were pasted into the conversation; keep replacement values only in the server's private environment.
 - Verify production `NEXT_PUBLIC_API_URL` points to the deployed Express server; server runtime credentials belong only in the server Vercel project.
-- Admin/tutor test-account credentials and the server repository link were not provided; keep credentials out of source control until shared securely.
+- The server repository link was not provided. Demo-account role workflows were tested without storing account credentials in source control.
+- 2026-12-08 — Full Alpha/Beta sign-off remains blocked: new-account registration, Stripe checkout, and external Beta feedback are still unverified. Production checkout was not started.
+- 2026-12-08 — Updated only `bannerImage` on 12 seeded tuition records; the live API now returns valid image URLs and the production homepage loads them without the old malformed-source requests.

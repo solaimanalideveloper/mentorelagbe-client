@@ -20,6 +20,12 @@ MentorLagbe is a tuition and mentorship platform for students, tutors, and admin
 
 Authentication and protected dashboard pages use the BetterAuth session and JWT endpoints hosted by the MentorLagbe server. For local development, set `NEXT_PUBLIC_API_URL=http://localhost:8000` and `NEXT_PUBLIC_SITE_URL=http://localhost:3000` in the client `.env`. In the server `.env`, use `NODE_ENV=development`, `CLIENT_URL=http://localhost:3000`, and `BETTER_AUTH_URL=http://localhost:8000`; keep database and Stripe secrets only in that server environment. For production, the client uses the deployed API and the server allows `https://mentorelagbe-client.vercel.app`. The server must implement the API contract documented in [AGENTS.md](./AGENTS.md).
 
+## Finding the API JWT
+
+After sign-in, the client requests `GET ${NEXT_PUBLIC_API_URL}/api/token` using the BetterAuth session cookie. The server returns one API JWT in the JSON `token` field; it expires after one hour. The client caches it and stores it in the browser's session storage under `mentorlagbe-api-token`.
+
+To view it locally, open browser DevTools and go to **Application → Session storage → `http://localhost:3000`**, then find `mentorlagbe-api-token`. The value is the API JWT; do not copy it into messages or commit it to source control. The BetterAuth cookie appears separately under **Application → Cookies** and is not another API JWT. The client reuses the JWT for protected API requests and refreshes it when needed.
+
 ## Live deployment
 
 Client: [https://mentorelagbe-client.vercel.app](https://mentorelagbe-client.vercel.app)

@@ -120,11 +120,13 @@ function HomeSidebar({
   user,
   onSignOut,
   isSigningOut,
+  isPending,
 }: {
   onNavigate?: () => void;
   user?: HomeUser;
   onSignOut?: () => void;
   isSigningOut?: boolean;
+  isPending: boolean;
 }) {
   return (
     <aside className="flex h-full flex-col border-r border-border bg-card">
@@ -180,43 +182,47 @@ function HomeSidebar({
         </div>
 
         <div>
-          <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-            {user ? "Your account" : "Get started"}
-          </p>
-          {user ? (
+          {!isPending && (
             <>
-              <Link
-                href={`/dashboard/${user.role}`}
-                onClick={onNavigate}
-                className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                <LayoutDashboard className="size-4 shrink-0" aria-hidden="true" />
-                <span>Dashboard</span>
-              </Link>
-              <Link
-                href="/dashboard/profile"
-                onClick={onNavigate}
-                className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                <UsersRound className="size-4 shrink-0" aria-hidden="true" />
-                <span>Update Profile</span>
-              </Link>
+              <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                {user ? "Your account" : "Get started"}
+              </p>
+              {user ? (
+                <>
+                  <Link
+                    href={`/dashboard/${user.role}`}
+                    onClick={onNavigate}
+                    className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  >
+                    <LayoutDashboard className="size-4 shrink-0" aria-hidden="true" />
+                    <span>Dashboard</span>
+                  </Link>
+                  <Link
+                    href="/dashboard/profile"
+                    onClick={onNavigate}
+                    className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  >
+                    <UsersRound className="size-4 shrink-0" aria-hidden="true" />
+                    <span>Update Profile</span>
+                  </Link>
+                </>
+              ) : (
+                <Link
+                  href="/sign-in"
+                  onClick={onNavigate}
+                  className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  <UsersRound className="size-4 shrink-0" aria-hidden="true" />
+                  <span>Sign In</span>
+                </Link>
+              )}
             </>
-          ) : (
-            <Link
-              href="/sign-in"
-              onClick={onNavigate}
-              className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <UsersRound className="size-4 shrink-0" aria-hidden="true" />
-              <span>Sign In</span>
-            </Link>
           )}
         </div>
       </nav>
 
       <div className="border-t border-border p-3">
-        {user ? (
+        {isPending ? null : user ? (
           <Button
             variant="ghost"
             onClick={onSignOut}
@@ -270,7 +276,12 @@ function HomeWorkspaceShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen bg-muted/40">
       <div className="sticky top-0 hidden h-screen w-60 shrink-0 md:block">
-        <HomeSidebar />
+        <HomeSidebar
+          user={sidebarUser}
+          onSignOut={() => void handleSignOut()}
+          isSigningOut={isSigningOut}
+          isPending={isPending}
+        />
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -296,6 +307,7 @@ function HomeWorkspaceShell({ children }: { children: ReactNode }) {
                   user={sidebarUser}
                   onSignOut={() => void handleSignOut()}
                   isSigningOut={isSigningOut}
+                  isPending={isPending}
                 />
               </SheetContent>
             </Sheet>
@@ -305,7 +317,7 @@ function HomeWorkspaceShell({ children }: { children: ReactNode }) {
           </div>
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            {!isPending && sidebarUser ? (
+            {isPending ? null : sidebarUser ? (
               <>
                 <Link
                   href="/dashboard/profile"
