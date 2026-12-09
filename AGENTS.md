@@ -425,6 +425,7 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 
 ### Decisions
 
+- 2026-12-09 — Keep authenticated public navigation compact with Dashboard beside How It Works and show account details from the profile avatar menu for every role — `src/components/layout/Navbar.tsx`.
 - 2026-12-08 — Applied hover lift, shadow, and primary-border feedback globally to card surfaces; excluded dashed empty states and loading skeletons and respected reduced-motion preferences.
 - 2026-12-08 — Applied the same reduced-motion-aware lift and shadow hover feedback to all homepage subject, How It Works, and pricing cards; tuition cards already had this effect.
 - 2026-12-08 — Replaced the homepage hero illustration with the user-provided `images-2.avif`.
@@ -488,6 +489,7 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 ### Change Log
 
 - (Agent: add one line per completed task: `YYYY-MM-DD — what changed — files`.)
+- 2026-12-09 — Reorganized responsive navbar for signed-in students, tutors, and admins; moved account details and actions into the avatar menu — `src/components/layout/Navbar.tsx`.
 - 2026-12-09 — Redirected students to their dashboard home after a successful tuition application — `src/components/tuition/ApplyForm.tsx`.
 - 2026-12-09 — Redirected tutors to My Tuitions after successful tuition submission — `src/app/dashboard/tutor/post-tuition/page.tsx`.
 - 2026-12-08 — Updated the footer's LinkedIn, Instagram, and X links to the user's profile URLs — `src/components/layout/Footer.tsx`.

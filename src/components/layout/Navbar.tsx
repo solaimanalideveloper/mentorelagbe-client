@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
-import { Menu } from "lucide-react";
+import { LogOut, Menu, Settings, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 import { clearApiToken } from "@/lib/api";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import {
   Sheet,
@@ -18,6 +17,13 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Avatar,
   AvatarFallback,
@@ -42,6 +48,10 @@ export function Navbar() {
 
   const user = session?.user;
   const role = user?.role;
+  const visibleNavItems =
+    user && role
+      ? [...navItems, { label: "Dashboard", href: `/dashboard/${role}` }]
+      : navItems;
 
   async function handleSignOut() {
     try {
@@ -61,7 +71,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <nav
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8"
         aria-label="Main navigation"
       >
         <Link
@@ -79,8 +89,8 @@ export function Navbar() {
           <span>MentorLagbe</span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) => {
+        <div className="ml-auto hidden items-center gap-1 lg:flex">
+          {visibleNavItems.map((item) => {
             const isActive =
               item.href === "/"
                 ? pathname === "/"
@@ -102,44 +112,59 @@ export function Navbar() {
           })}
         </div>
 
-        {!isPending && (
-          <div className="hidden items-center gap-2 md:flex">
-            {user && role ? (
-              <>
-                <Link
-                  href="/dashboard/profile"
-                  aria-label="Open profile"
-                  className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                >
-                  <Avatar>
-                    <AvatarImage src={user.image || undefined} alt="" />
-                    <AvatarFallback>{user.name.slice(0, 1)}</AvatarFallback>
-                  </Avatar>
-                </Link>
-                <span className="max-w-36 truncate text-sm font-medium text-foreground">{user.name}</span>
-                <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold capitalize text-primary">{role}</span>
-                <Button variant="outline" size="lg" nativeButton={false} render={<Link href={`/dashboard/${role}`} />}>Dashboard</Button>
-                <Button variant="ghost" size="lg" nativeButton={false} render={<Link href="/dashboard/profile" />}>Update Profile</Button>
-                <Button variant="ghost" size="lg" onClick={() => void handleSignOut()}>Sign Out</Button>
-              </>
-            ) : (
-              <>
-                <Button variant="ghost" size="lg" nativeButton={false} render={<Link href="/sign-in" />}>Sign In</Button>
-                <Button variant="default" size="lg" nativeButton={false} render={<Link href="/sign-up" />}>Sign Up</Button>
-              </>
-            )}
-          </div>
-        )}
-
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 lg:ml-4">
           <ThemeToggle />
+          {!isPending && user && role && (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="rounded-full"
+                    aria-label="Open profile menu"
+                  />
+                }
+              >
+                <Avatar>
+                  <AvatarImage src={user.image || undefined} alt="" />
+                  <AvatarFallback><UserRound aria-hidden="true" /></AvatarFallback>
+                </Avatar>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-64">
+                <div className="space-y-1 px-2 py-1.5">
+                  <p className="truncate text-sm font-semibold text-foreground">{user.name}</p>
+                  <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+                  <p className="pt-1 text-xs font-medium capitalize text-primary">
+                    {role} · {user.plan} plan
+                  </p>
+                </div>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem render={<Link href="/dashboard/profile" />}>
+                  <Settings aria-hidden="true" />
+                  Update Profile
+                </DropdownMenuItem>
+                <DropdownMenuItem variant="destructive" onClick={() => void handleSignOut()}>
+                  <LogOut aria-hidden="true" />
+                  Sign Out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+          {!isPending && !user && (
+            <div className="hidden items-center gap-1 lg:flex">
+              <Button variant="ghost" size="lg" nativeButton={false} render={<Link href="/sign-in" />}>Sign In</Button>
+              <Button variant="default" size="lg" nativeButton={false} render={<Link href="/sign-up" />}>Sign Up</Button>
+            </div>
+          )}
           <Sheet>
             <SheetTrigger
               render={
                 <Button
                   variant="ghost"
                   size="icon-lg"
-                  className="md:hidden"
+                  className="lg:hidden"
                   aria-label="Open navigation menu"
                 />
               }
@@ -151,27 +176,32 @@ export function Navbar() {
                 <SheetTitle>Navigation</SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-1 px-4">
-                {navItems.map((item) => (
-                  <SheetClose key={item.href} nativeButton={false} render={<Link href={item.href} />}>
-                    <span className="block rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-muted">
-                      {item.label}
-                    </span>
-                  </SheetClose>
-                ))}
+                {visibleNavItems.map((item) => {
+                  const isActive =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(item.href);
+
+                  return (
+                    <SheetClose
+                      key={item.href}
+                      nativeButton={false}
+                      render={<Link href={item.href} />}
+                    >
+                      <span
+                        className={`block rounded-lg px-3 py-2.5 text-sm font-medium ${
+                          isActive
+                            ? "bg-secondary text-primary"
+                            : "text-foreground hover:bg-muted"
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                    </SheetClose>
+                  );
+                })}
               </div>
-              {user && role ? (
-                <div className="mt-auto space-y-2 border-t border-border p-4">
-                  <p className="text-sm font-medium text-foreground">{user.name}</p>
-                  <p className="text-xs capitalize text-muted-foreground">{role}</p>
-                  <SheetClose nativeButton={false} render={<Link href={`/dashboard/${role}`} />}>
-                    <Button variant="default" size="lg" className="w-full">Dashboard</Button>
-                  </SheetClose>
-                  <SheetClose nativeButton={false} render={<Link href="/dashboard/profile" />}>
-                    <Button variant="outline" size="lg" className="w-full">Update Profile</Button>
-                  </SheetClose>
-                  <Button variant="ghost" size="lg" className="w-full" onClick={() => void handleSignOut()}>Sign Out</Button>
-                </div>
-              ) : (
+              {!isPending && !user && (
                 <div className="mt-auto grid grid-cols-2 gap-2 border-t border-border p-4">
                   <SheetClose nativeButton={false} render={<Link href="/sign-in" />}>
                     <Button variant="outline" size="lg" className="w-full">Sign In</Button>
