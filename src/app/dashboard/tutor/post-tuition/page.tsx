@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { ImageUpload } from "@/components/shared/ImageUpload";
 import { DashboardTitle } from "@/components/dashboard/DashboardParts";
@@ -38,6 +39,7 @@ const emptyForm: TuitionForm = {
 };
 
 export default function PostTuitionPage() {
+  const router = useRouter();
   const { data: session } = authClient.useSession();
   const [form, setForm] = useState<TuitionForm>(emptyForm);
   const [postCount, setPostCount] = useState(0);
@@ -88,6 +90,7 @@ export default function PostTuitionPage() {
       toast.success("Tuition posted for review.");
       setForm(emptyForm);
       setPostCount((count) => count + 1);
+      router.push("/dashboard/tutor/my-tuitions");
     } catch (error) {
       toast.error(getErrorMessage(error, "Could not post this tuition."));
     } finally {

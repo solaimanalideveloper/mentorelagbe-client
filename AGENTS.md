@@ -437,6 +437,7 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 - 2026-12-08 — Routed successful sign-ups through the session-based dashboard role resolver; Admin remains unavailable for public sign-up.
 - 2026-12-08 — Fixed the homepage desktop sidebar showing guest account actions to signed-in users.
 - 2026-12-08 — Rejected malformed seeded Unsplash image URLs before requests and updated the server seed list to use verified image URLs — `src/components/shared/FallbackImage.tsx`, server `src/seed/seed.js`.
+- 2026-12-09 — After a tutor successfully posts a tuition, navigate to My Tuitions to review the new listing — `src/app/dashboard/tutor/post-tuition/page.tsx`.
 - Auth route protection is client-side (`isPending` guard). No Next middleware.
 - ImgBB upload is done directly from the client with `NEXT_PUBLIC_IMGBB_API_KEY`.
 - Stripe flow uses Checkout Session + server-side verification on `/payment/success`.
@@ -486,6 +487,7 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 ### Change Log
 
 - (Agent: add one line per completed task: `YYYY-MM-DD — what changed — files`.)
+- 2026-12-09 — Redirected tutors to My Tuitions after successful tuition submission — `src/app/dashboard/tutor/post-tuition/page.tsx`.
 - 2026-12-08 — Updated the footer's LinkedIn, Instagram, and X links to the user's profile URLs — `src/components/layout/Footer.tsx`.
 - 2026-12-08 — Used the provided MentorLagbe logo across public, auth, and dashboard branding and as the favicon — `public/images/MentorLagbe_logo.png`, `src/app/favicon.ico`, `src/components/layout/Navbar.tsx`, `src/components/layout/Footer.tsx`, `src/components/layout/DashboardSidebar.tsx`, `src/components/home/HomeWorkspace.tsx`, `src/app/(auth)/sign-in/page.tsx`, `src/app/(auth)/sign-up/page.tsx`.
 - 2026-12-08 — Applied project-wide card hover lift, shadow, and border-color feedback with reduced-motion support — `src/app/globals.css`.
