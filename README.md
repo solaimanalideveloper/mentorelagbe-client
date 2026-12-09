@@ -1,69 +1,87 @@
 # MentorLagbe Client
 
-MentorLagbe is a tuition and mentorship platform for students, tutors, and admins. This repository contains the responsive Next.js client for browsing tuitions, managing role-based dashboards, and upgrading plans with Stripe Checkout.
+MentorLagbe হলো শিক্ষার্থী, টিউটর ও অ্যাডমিনদের জন্য একটি টিউশন ও মেন্টরশিপ প্ল্যাটফর্ম। এই repository-তে Next.js দিয়ে তৈরি ওয়েব client আছে। এখানে টিউশন খোঁজা ও আবেদন করা, role-ভিত্তিক dashboard পরিচালনা করা এবং Stripe-এর মাধ্যমে Pro plan নেওয়া যায়।
 
-## Features
+## লাইভ সাইট ও GitHub repository
 
-- Browse approved tuitions with server-side search, filters, and pagination.
-- Apply to tuitions as a student and manage student, tutor, and admin workflows.
-- Create and manage tutor listings, including ImgBB image uploads.
-- Compare Free and Pro plans, start Stripe Checkout, and verify payments for one-time 30-day Pro access.
-- Save tuition listings, switch from the default dark theme to light, and use responsive navigation.
-- Show or hide passwords on sign-in and sign-up; open profile from the account avatar and return home after saving.
-- Authenticate through the MentorLagbe server with BetterAuth sessions and API JWTs.
+- **লাইভ client:** [https://mentorelagbe-client.vercel.app](https://mentorelagbe-client.vercel.app)
+- **Client repository:** [solaimanalideveloper/mentorelagbe-client](https://github.com/solaimanalideveloper/mentorelagbe-client)
+- **Server repository:** [solaimanalideveloper/mentorlagbe-server](https://github.com/solaimanalideveloper/mentorlagbe-server)
+- **লাইভ server API:** [https://mentorlagbe-server-55k4.vercel.app](https://mentorlagbe-server-55k4.vercel.app)
 
-## Local setup
+## প্রধান সুবিধা
 
-1. Install dependencies with `npm install`.
-2. Create an ignored `.env` file in the project root and set the required variables listed below.
-3. Run `npm run dev`, then open [http://localhost:3000](http://localhost:3000).
+- অনুমোদিত টিউশন সার্ভার-সাইড search, filter ও pagination দিয়ে খোঁজা।
+- শিক্ষার্থীদের টিউশনে আবেদন, pending আবেদন বাতিল এবং পছন্দের টিউশন সংরক্ষণ।
+- টিউটরদের টিউশন পোস্ট, সম্পাদনা ও পরিচালনা; শিক্ষার্থীর আবেদন গ্রহণ বা প্রত্যাখ্যান।
+- অ্যাডমিনদের ব্যবহারকারী, টিউশন ও লেনদেন পরিচালনার dashboard।
+- ImgBB-তে ছবি upload করে profile ও টিউশন banner যোগ করা।
+- Free ও Pro plan; Stripe Checkout দিয়ে একবারের পেমেন্টে ৩০ দিনের Pro সুবিধা।
+- BetterAuth session ও API JWT দিয়ে authentication এবং role-ভিত্তিক access।
+- Dark/Light theme, responsive navigation এবং sign-in/sign-up-এ password দেখানোর সুবিধা।
 
-Authentication and protected dashboard pages use the BetterAuth session and JWT endpoints hosted by the MentorLagbe server. For local development, set `NEXT_PUBLIC_API_URL=http://localhost:8000` and `NEXT_PUBLIC_SITE_URL=http://localhost:3000` in the client `.env`. In the server `.env`, use `NODE_ENV=development`, `CLIENT_URL=http://localhost:3000`, and `BETTER_AUTH_URL=http://localhost:8000`; keep database and Stripe secrets only in that server environment. For production, the client uses the deployed API and the server allows `https://mentorelagbe-client.vercel.app`. The server must implement the API contract documented in [AGENTS.md](./AGENTS.md).
+## প্রযুক্তি
 
-## Finding the API JWT
+Next.js App Router, React, TypeScript, Tailwind CSS, shadcn/ui, BetterAuth, Axios, Stripe Checkout, ImgBB, Framer Motion, Lucide, Sonner এবং next-themes।
 
-After sign-in, the client requests `GET ${NEXT_PUBLIC_API_URL}/api/token` using the BetterAuth session cookie. The server returns one API JWT in the JSON `token` field; it expires after one hour. The client caches it and stores it in the browser's session storage under `mentorlagbe-api-token`.
+## লোকাল ডেভেলপমেন্ট
 
-To view it locally, open browser DevTools and go to **Application → Session storage → `http://localhost:3000`**, then find `mentorlagbe-api-token`. The value is the API JWT; do not copy it into messages or commit it to source control. The BetterAuth cookie appears separately under **Application → Cookies** and is not another API JWT. The client reuses the JWT for protected API requests and refreshes it when needed.
+প্রয়োজন: Node.js, npm এবং আলাদাভাবে চালু MentorLagbe server।
 
-## Live deployment
+```bash
+git clone https://github.com/solaimanalideveloper/mentorelagbe-client.git
+cd mentorelagbe-client
+npm install
+```
 
-Client: [https://mentorelagbe-client.vercel.app](https://mentorelagbe-client.vercel.app)
+Project root-এ `.env` ফাইল তৈরি করে প্রয়োজনীয় environment variable সেট করুন। `.env` Git-এ track করা হয় না।
 
-Server: [https://mentorlagbe-server-55k4.vercel.app](https://mentorlagbe-server-55k4.vercel.app)
-
-Set `NEXT_PUBLIC_SITE_URL=https://mentorelagbe-client.vercel.app` and `NEXT_PUBLIC_API_URL` to the deployed server URL in the Vercel Production environment. Add the client origin to the Express server's credentialed CORS and BetterAuth `trustedOrigins`. After changing local environment values, restart both dev servers.
-
-## Environment variables
-
-| Variable | Purpose |
+| Variable | কাজ |
 | --- | --- |
-| `NEXT_PUBLIC_API_URL` | MentorLagbe server URL |
-| `NEXT_PUBLIC_IMGBB_API_KEY` | ImgBB image upload key |
-| `NEXT_PUBLIC_SITE_URL` | Client site URL |
+| `NEXT_PUBLIC_API_URL` | MentorLagbe server API-এর address |
+| `NEXT_PUBLIC_IMGBB_API_KEY` | ImgBB image upload |
+| `NEXT_PUBLIC_SITE_URL` | Client site-এর address |
 
-Keep Stripe secret keys, authentication secrets, and database settings in the Express server repository, never in this client. The client `.env` should contain only the public settings listed above.
+এরপর development server চালান:
 
-## npm packages
+```bash
+npm run dev
+```
 
-Runtime packages: `@base-ui/react`, `@shadcn/react`, `axios`, `better-auth`, `class-variance-authority`, `cmdk`, `cn`, `date-fns`, `embla-carousel-react`, `framer-motion`, `input-otp`, `lucide-react`, `next`, `next-themes`, `react`, `react-day-picker`, `react-dom`, `react-icons`, `react-resizable-panels`, `recharts`, `shadcn`, `shiki`, `sonner`, `tw-animate-css`.
+সাইটটি [http://localhost:3000](http://localhost:3000)-এ খুলুন। Authentication ও dashboard-এর API request-এর জন্য server repository-র server-টিও চালু থাকতে হবে। Local ও production origin-কে server-এর credentialed CORS এবং BetterAuth `trustedOrigins`-এ অনুমোদন করতে হবে। API contract-এর বিস্তারিত [AGENTS.md](./AGENTS.md)-এর Section 9-এ আছে।
 
-Development packages: `@tailwindcss/turbopack`, `@types/node`, `@types/react`, `@types/react-dom`, `babel-plugin-react-compiler`, `eslint`, `eslint-config-next`, `tailwindcss`, `typescript`.
+## API JWT ও নিরাপত্তা
 
-## Available scripts
+Sign-in-এর পর client BetterAuth session cookie ব্যবহার করে `GET /api/token` থেকে API JWT নেয়। JWT এক ঘণ্টা মেয়াদি; client এটি memory এবং browser `sessionStorage`-এ রাখে। নিজের JWT বা session cookie কারও সঙ্গে শেয়ার করবেন না। Stripe secret, database credential ও authentication secret শুধু server-এর private environment-এ রাখুন—client repository বা README-তে নয়।
 
-- `npm run dev` — start the development server.
-- `npm run lint` — run ESLint.
-- `npm run build` — create a production build.
+## Production deployment
 
-## Deployment and test accounts
+Vercel client project-এ `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_URL` ও `NEXT_PUBLIC_IMGBB_API_KEY` environment variable configure করুন। Production site address হলো [https://mentorelagbe-client.vercel.app](https://mentorelagbe-client.vercel.app)। Server project-এ client origin-টি CORS এবং BetterAuth `trustedOrigins`-এ যুক্ত থাকতে হবে। Server-এর private key ও database setting client project-এ দেবেন না।
 
-| Item | Status |
+## Test account
+
+| Role | তথ্য |
 | --- | --- |
-| Live client URL | [https://mentorelagbe-client.vercel.app](https://mentorelagbe-client.vercel.app) |
-| Live server URL | [https://mentorlagbe-server-55k4.vercel.app](https://mentorlagbe-server-55k4.vercel.app) |
-| Admin test account | Not provided; share credentials through a secure channel, not source control |
-| Tutor test account | Not provided; share credentials through a secure channel, not source control |
-| Server repository | Not provided |
+| Admin | Test credential দেওয়া হয়নি; প্রয়োজন হলে নিরাপদ মাধ্যমে সংগ্রহ করুন। |
+| Tutor | Test credential দেওয়া হয়নি; প্রয়োজন হলে নিরাপদ মাধ্যমে সংগ্রহ করুন। |
 
-Add the server repository link before release. Never commit account passwords or other secrets.
+Account password বা অন্য secret source control-এ commit করবেন না।
+
+## npm package
+
+### Runtime dependency
+
+`@base-ui/react`, `@shadcn/react`, `axios`, `better-auth`, `class-variance-authority`, `cmdk`, `cn`, `date-fns`, `embla-carousel-react`, `framer-motion`, `input-otp`, `lucide-react`, `next`, `next-themes`, `react`, `react-day-picker`, `react-dom`, `react-icons`, `react-resizable-panels`, `recharts`, `shadcn`, `shiki`, `sonner`, `tw-animate-css`।
+
+### Development dependency
+
+`@tailwindcss/turbopack`, `@types/node`, `@types/react`, `@types/react-dom`, `babel-plugin-react-compiler`, `eslint`, `eslint-config-next`, `tailwindcss`, `typescript`।
+
+## দরকারি command
+
+| Command | কাজ |
+| --- | --- |
+| `npm run dev` | Development server চালু |
+| `npm run lint` | ESLint চালানো |
+| `npm run build` | Production build তৈরি |
+| `npm run start` | Production server চালু |

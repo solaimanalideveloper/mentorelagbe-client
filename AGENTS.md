@@ -419,12 +419,13 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 - [x] Bookmarks (optional)
 - [ ] Reviews (optional)
 - [ ] Responsive check (mobile/tablet/desktop)
-- [ ] README complete
+- [x] README complete
 - [ ] Reload test on all routes (production)
 - [ ] 20+ commits
 
 ### Decisions
 
+- 2026-12-09 — Wrote the client README in Bengali, added the provided live/client/server repository links, and kept unavailable test credentials out of source control — `README.md`.
 - 2026-12-09 — Keep authenticated public navigation compact with Dashboard beside How It Works and show account details from the profile avatar menu for every role — `src/components/layout/Navbar.tsx`.
 - 2026-12-08 — Applied hover lift, shadow, and primary-border feedback globally to card surfaces; excluded dashed empty states and loading skeletons and respected reduced-motion preferences.
 - 2026-12-08 — Applied the same reduced-motion-aware lift and shadow hover feedback to all homepage subject, How It Works, and pricing cards; tuition cards already had this effect.
@@ -489,6 +490,7 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 ### Change Log
 
 - (Agent: add one line per completed task: `YYYY-MM-DD — what changed — files`.)
+- 2026-12-09 — Rewrote the README in Bengali and added live deployment plus client/server GitHub repository links — `README.md`.
 - 2026-12-09 — Reorganized responsive navbar for signed-in students, tutors, and admins; moved account details and actions into the avatar menu — `src/components/layout/Navbar.tsx`.
 - 2026-12-09 — Redirected students to their dashboard home after a successful tuition application — `src/components/tuition/ApplyForm.tsx`.
 - 2026-12-09 — Redirected tutors to My Tuitions after successful tuition submission — `src/app/dashboard/tutor/post-tuition/page.tsx`.
@@ -547,6 +549,6 @@ Project name, purpose, **live URL**, **Admin credentials**, tutor test credentia
 - Client/server tutor stats contract now matches: `{ totalTuitions, activeApproved, totalApplicants, plan }`.
 - Rotate the database, BetterAuth/JWT, and Stripe credentials that were pasted into the conversation; keep replacement values only in the server's private environment.
 - Verify production `NEXT_PUBLIC_API_URL` points to the deployed Express server; server runtime credentials belong only in the server Vercel project.
-- The server repository link was not provided. Demo-account role workflows were tested without storing account credentials in source control.
+- Client and server GitHub repository links are documented in the README. Demo-account credentials were not provided and remain out of source control.
 - 2026-12-08 — Full Alpha/Beta sign-off remains blocked: new-account registration, Stripe checkout, and external Beta feedback are still unverified. Production checkout was not started.
 - 2026-12-08 — Updated only `bannerImage` on 12 seeded tuition records; the live API now returns valid image URLs and the production homepage loads them without the old malformed-source requests.
