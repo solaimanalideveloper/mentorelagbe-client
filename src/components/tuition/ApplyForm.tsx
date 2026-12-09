@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,7 @@ type ApplyFormProps = {
 };
 
 export function ApplyForm({ tuitionId }: ApplyFormProps) {
+  const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const role = session?.user.role;
   const [alreadyApplied, setAlreadyApplied] = useState(false);
@@ -59,6 +61,7 @@ export function ApplyForm({ tuitionId }: ApplyFormProps) {
       });
       setAlreadyApplied(true);
       toast.success("Your application has been sent.");
+      router.push("/dashboard/student");
     } catch (error) {
       toast.error(getErrorMessage(error, "Could not submit your application."));
     } finally {
